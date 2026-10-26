@@ -1,0 +1,7 @@
+target_conversion,reaction_time_s,minimum_temperature_K,achieved_conversion,sensible_heat_kJ_per_mol_scenario,status
+0.80,600,339.06,0.80030669,1.227300,feasible
+0.90,600,342.41,0.90013963,1.327800,feasible
+0.95,600,344.92,0.95014658,1.403100,feasible
+0.90,300,349.09,0.90009811,1.528200,feasible
+0.90,600,342.41,0.90013963,1.327800,feasible
+0.90,1200,338.00,0.94346063,1.195500,lower_bound_limited

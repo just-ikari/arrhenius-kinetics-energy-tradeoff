@@ -1,0 +1,12 @@
+parameter,value,unit_or_note
+source,NIST entry 1951JOH/TAO2948:1,N2O5 -> NO2 + NO3; first order; N2 bath gas; 1.01 bar
+temperature_range,338-396,K; selected source range
+reaction_time,600,s
+target_conversion,0.90,fraction
+selected_temperature,342.41,K; lowest grid temperature meeting target
+selected_conversion,0.9001396281,fraction
+selected_rate_constant,0.0038399706,s^-1
+selected_sensible_heat,1.327800,kJ per mol assumed mixture; idealized
+grid_step,0.1,K for temperature sweep
+optimization_step,0.01,K for minimum-temperature search
+status,feasible,

@@ -1,0 +1,15 @@
+parameter,value,unit,meaning,source_or_status
+reaction,N2O5 -> NO2 + NO3,,selected elementary dissociation step,Source-reported reaction
+reaction_order,1,,first-order rate expression,Source-reported
+A,2.05e13,s^-1,pre-exponential factor,NIST Chemical Kinetics Database entry 1951JOH/TAO2948:1
+Ea,103099,J mol^-1,activation energy,NIST Chemical Kinetics Database entry 1951JOH/TAO2948:1
+pressure,1.01,bar,reported pressure,NIST Chemical Kinetics Database entry 1951JOH/TAO2948:1
+bath_gas,N2,,bath gas,NIST Chemical Kinetics Database entry 1951JOH/TAO2948:1
+T_min,338,K,lower edge of selected parameter entry,NIST Chemical Kinetics Database entry 1951JOH/TAO2948:1
+T_max,396,K,upper edge of selected parameter entry,NIST Chemical Kinetics Database entry 1951JOH/TAO2948:1
+R,8.314472,J mol^-1 K^-1,gas constant value used by NIST,NIST Chemical Kinetics Database entry 1951JOH/TAO2948:1
+initial_temperature,298.15,K,starting temperature for idealized heating scenario,Assumption
+Cp,30,J mol^-1 K^-1,assumed heat capacity of representative process-mixture amount,Assumption; not a measured N2O5 heat capacity
+scenario_amount,1,mol,representative process-mixture amount,Assumption
+reaction_time,600,s,fixed isothermal reaction time,Design choice
+target_conversion,0.90,fraction,minimum desired fraction dissociated,Design choice
