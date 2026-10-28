@@ -34,6 +34,10 @@ Kinetic parameters are from the [NIST Chemical Kinetics Database entry](https://
 
 The heat capacity (`30 J mol⁻¹ K⁻¹`), one-mole scenario amount, starting temperature (`298.15 K`), 10-minute hold, and 90% target are modeling choices, not values measured in that kinetics study. Heat losses, vessel heating, phase changes, reaction enthalpy, temperature ramps, pressure-dependent effects beyond the source condition, downstream reactions, and product selectivity are not modeled.
 
+## Reproducibility implementation
+
+The `src/model.py` file and `figures/` SVG plots were added to restore the documented runnable paths. The script is a **reconstruction** from the equations, source parameters, assumptions, and existing output tables; it is not claimed to be the original historical implementation. Review and validate it before relying on the results.
+
 ## Reproduce the outputs
 
 The program uses only the Python standard library. From the repository root, run:
