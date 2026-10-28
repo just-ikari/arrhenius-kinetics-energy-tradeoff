@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this student computational model, please cite the project and the source literature."
+title: "A Threshold Model for Arrhenius Dissociation and Idealized Heating Demand"
+type: software
+authors:
+  - family-names: Kalu
+    given-names: "Chinemerem David"
+  - family-names: Taiwo
+    given-names: Demilade
+repository-code: "https://github.com/just-ikari/arrhenius-kinetics-energy-tradeoff"
+license: MIT
+keywords:
+  - Arrhenius kinetics
+  - reaction kinetics
+  - reproducibility
+  - computational chemistry
