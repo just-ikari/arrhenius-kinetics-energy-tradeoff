@@ -1,0 +1,6 @@
+scenario,A_multiplier,Ea_multiplier,continuous_threshold_K,delta_from_baseline_K,interpretation
+baseline,1.00,1.00,342.4042641927,0.0000000000,reference parameterization
+A_minus_10pct,0.90,1.00,343.4033477210,0.9990835284,illustrative perturbation; not a confidence bound
+A_plus_10pct,1.10,1.00,341.5054780865,-0.8987861061,illustrative perturbation; not a confidence bound
+Ea_minus_1pct,1.00,0.99,338.9802215507,-3.4240426419,illustrative perturbation; not a confidence bound
+Ea_plus_1pct,1.00,1.01,345.8283068346,3.4240426419,illustrative perturbation; not a confidence bound
