@@ -151,7 +151,7 @@ The result is also conditional on the chosen target and holding time. Raising th
 
 ## Author contributions
 
-Chinemerem David Kalu and Demilade Taiwo are listed as co-authors. A role-by-role division of conceptualization, coding, formal analysis, literature review, and writing should be stated by the authors based on their actual contributions; no individual roles are inferred from repository commit history.
+Chinemerem David Kalu originated the central idea for the project and shaped its main research question. Demilade Taiwo contributed to much of the technical work, including organizing and packaging the project and its outputs for presentation.
 
 ## 7. Conclusion
 
