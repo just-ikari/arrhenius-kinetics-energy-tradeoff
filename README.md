@@ -4,6 +4,8 @@
 
 **Authors:** Chinemerem David Kalu and Demilade Taiwo
 
+**Contributions:** Chinemerem David Kalu originated the central idea and shaped the main research question. Demilade Taiwo contributed substantially to the technical work, including organizing and packaging the project and its outputs for presentation.
+
 This project uses a published first-order kinetic expression for the gas-phase dissociation of dinitrogen pentoxide (N₂O₅) to explore a practical question: how can temperature be chosen to meet a reaction-performance target while limiting idealized heating demand?
 
 It is a transparent modeling exercise. It does **not** report new laboratory measurements, a real reactor design, or a new chemical discovery.
