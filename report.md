@@ -1,7 +1,7 @@
 # Balancing Reaction Performance and Heating Demand with an Arrhenius Model
 
 **A source-based computational study of first-order N₂O₅ dissociation**  
-**Student research report | October 2026**
+**Chinemerem David Kalu and Demilade Taiwo | Independent student research | October 2026**
 
 ## Abstract
 
