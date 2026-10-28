@@ -161,7 +161,7 @@ The conclusion is limited: the model demonstrates a threshold calculation, an an
 
 ## References
 
-1. National Institute of Standards and Technology. *Chemical Kinetics Database*, entry 1951JOH/TAO2948:1, “Thermal decomposition of nitrogen pentoxide at high temperature.” [https://kinetics.nist.gov/kinetics/Detail?id=1951JOH/TAO2948:1](https://kinetics.nist.gov/kinetics/Detail?id=1951JOH/TAO2948:1). Accessed October 26, 2026.
+1. National Institute of Standards and Technology. *Chemical Kinetics Database*, entry 1951JOH/TAO2948:1, “Thermal decomposition of nitrogen pentoxide at high temperature.” [https://kinetics.nist.gov/kinetics/Detail?id=1951JOH/TAO2948:1](https://kinetics.nist.gov/kinetics/Detail?id=1951JOH/TAO2948:1). Accessed October 28, 2026.
 2. Johnston, H. S., & Tao, Y.-S. (1951). Thermal decomposition of nitrogen pentoxide at high temperature. *Journal of the American Chemical Society, 73*, 2948–2949. [https://doi.org/10.1021/ja01150a518](https://doi.org/10.1021/ja01150a518).
 3. Cantrell, C. A., Shetter, R. E., Calvert, J. G., Tyndall, G. S., & Orlando, J. J. (1993). Measurement of rate coefficients for the unimolecular decomposition of dinitrogen pentoxide. *The Journal of Physical Chemistry, 97*(36), 9141–9148. [https://doi.org/10.1021/j100138a013](https://doi.org/10.1021/j100138a013).
 4. Malko, M. W., & Troe, J. (1982). Analysis of the unimolecular reaction N₂O₅ + M ⇌ NO₂ + NO₃ + M. *International Journal of Chemical Kinetics, 14*(4), 399–416. [https://doi.org/10.1002/kin.550140407](https://doi.org/10.1002/kin.550140407).
