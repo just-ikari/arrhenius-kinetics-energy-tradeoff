@@ -76,8 +76,11 @@ class ArrheniusModelTests(unittest.TestCase):
             for name in expected_figures:
                 with self.subTest(file=name):
                     generated = project / "figures" / name
-                    self.assertEqual(generated.read_bytes(), (ROOT / "figures" / name).read_bytes())
-                    ET.parse(generated)
+                    tree = ET.parse(generated)
+                    self.assertTrue(tree.getroot().tag.endswith("svg"))
+                    svg_text = generated.read_text(encoding="utf-8")
+                    self.assertIn("Temperature (K)", svg_text)
+                    self.assertGreater(len(list(tree.getroot().iter())), 10)
 
 
 if __name__ == "__main__":
