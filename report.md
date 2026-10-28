@@ -1,7 +1,7 @@
-# Balancing Reaction Performance and Heating Demand with an Arrhenius Model
+# A Threshold Model for Arrhenius Dissociation and Idealized Heating Demand
 
 **A source-based computational study of first-order N₂O₅ dissociation**  
-**Chinemerem David Kalu and Demilade Taiwo | Independent student research | October 2026**
+**Chinemerem David Kalu and Demilade Taiwo | Student computational study | 28 October 2026**
 
 ## Abstract
 
@@ -43,6 +43,10 @@ $$k(T)=2.05\times10^{13}\exp\left(-\frac{103099}{8.314472T}\right)\;\mathrm{s^{-
 
 The specified source range matters. The simulation does not extrapolate its principal temperature sweep below 338 K or above 396 K. The chosen reaction step is a gas-phase dissociation rate expression under specified conditions; it is not a full model of all chemistry, material handling, or products that may follow.
 
+### Literature context and scope of the chosen rate law
+
+The selected NIST entry reports a first-order rate expression from direct measurements at 1.01 bar in nitrogen over 338–396 K [1, 2]. This should not be mistaken for a universal expression for every pressure and temperature. The dissociation is commonly treated in broader kinetic analyses as a unimolecular process with a bath-gas collision partner, \(\mathrm{N_2O_5 + M \rightleftharpoons NO_2 + NO_3 + M}\); fall-off behavior has been analyzed in the literature [4]. A later NIST record from Cantrell and co-workers lists modified-Arrhenius expressions for 253–323 K with a different bath-gas and pressure context [3]. These records are not directly combined here: their ranges, kinetic expression forms, and experimental/evaluation conditions differ. This study uses the 1951 high-temperature record only within its reported range and makes no claim to resolve pressure dependence.
+
 ### 2.2 First-order batch conversion
 
 For a first-order disappearance model at constant temperature,
@@ -77,7 +81,15 @@ $$\begin{aligned}
 
 The performance target of 90% in 10 minutes is a design choice for the exercise, not a target supplied by NIST. The model searches the source temperature interval in 0.01 K increments and selects the lowest temperature that reaches the target. Under the assumed energy equation, `Q` rises monotonically with temperature. Therefore, the minimum-energy feasible temperature is also the lowest temperature satisfying the conversion constraint. If no temperature in the allowed interval meets a chosen target and time, the code reports it as infeasible rather than extrapolating.
 
-The simulation is implemented in `src/model.py` using only Python's standard library. It writes a temperature sweep, sensitivity tables, a selected-scenario summary, and three SVG figures. The sweep covers 338–396 K in 0.1 K steps. Sensitivity scenarios vary the conversion target (80%, 90%, and 95%), reaction time (5, 10, and 20 minutes), and assumed heat capacity (20, 30, and 40 J mol⁻¹ K⁻¹).
+The simulation is implemented in `src/model.py` using only Python's standard library. It writes a temperature sweep, sensitivity tables, a selected-scenario summary, two analytical/sensitivity CSVs, and three SVG figures. The sweep covers 338–396 K in 0.1 K steps. Scenario analyses vary the conversion target (80%, 90%, and 95%), reaction time (5, 10, and 20 minutes), and assumed heat capacity (20, 30, and 40 J mol⁻¹ K⁻¹). Additional deterministic stress tests perturb the published pre-exponential factor by ±10% or the activation energy by ±1%; those perturbations are sensitivity scenarios, not estimates of parameter uncertainty.
+
+### Analytical threshold and numerical verification
+
+The threshold can be found directly rather than by a grid search alone. For a target fraction \(X^*\) and fixed time \(t\), the first-order model requires \(k_{req}=-\ln(1-X^*)/t\). Combining this with the Arrhenius equation gives the continuous threshold
+
+\[T^*=\frac{E_a}{R\ln(A/k_{req})},\]
+
+provided \(A>k_{req}\), and provided the resulting temperature is inside the source range. For the 90% target and 600 s, the analytical threshold is 342.404264 K. The 0.01 K grid returns 342.41 K, only 0.005736 K above the continuous result. This cross-check verifies the grid implementation. Since the heating proxy rises linearly with temperature under constant positive \(nC_p\), minimizing this proxy is mathematically equivalent to finding the lowest feasible temperature. We therefore interpret the result as threshold selection, not as a computationally demanding optimization.
 
 ## 4. Results
 
@@ -111,7 +123,11 @@ The result changes when the target or available reaction time changes. At a fixe
 
 Changing the assumed heat capacity from 20 to 40 J mol⁻¹ K⁻¹ does not change the selected temperature because the temperature is determined by the kinetic target and allowed range. It changes the estimated heat input linearly. This illustrates which assumptions affect the modeled process decision and which affect only the energy estimate.
 
-The data supporting these sensitivity summaries are included in `data/sensitivity_scenarios.csv` and `data/heat_capacity_sensitivity.csv`.
+The data supporting these scenario summaries are included in `data/sensitivity_scenarios.csv` and `data/heat_capacity_sensitivity.csv`.
+
+### 4.4 Sensitivity to kinetic parameters
+
+The selected NIST record does not report standard errors or a covariance matrix for \(A\) and \(E_a\), so a formal confidence interval cannot be justified from this record alone. Instead, the repository includes a deterministic stress test to show how the analytical threshold responds to hypothetical parameter perturbations. A 10% decrease in \(A\) raises the threshold by about 0.999 K, while a 10% increase lowers it by about 0.899 K. A ±1% change in \(E_a\) shifts the threshold by ±3.424 K in this scenario. These values describe mathematical sensitivity only; they are not experimental uncertainties, probability statements, or evidence that the true parameters vary by those amounts. See `data/kinetic_parameter_stress_test.csv`.
 
 ## 5. Discussion
 
@@ -126,21 +142,25 @@ The result is also conditional on the chosen performance target and holding time
 ## 6. Limitations
 
 1. **Kinetic scope:** one source-reported first-order expression is used within its listed range and bath-gas condition. No independent regression of raw experimental data is performed.
+2. **Pressure and mechanism:** pressure-dependent fall-off and the wider reversible reaction network are not modeled. Other NIST records are discussed for context but are not combined with the selected record because their conditions and rate-expression forms differ.
 2. **Model scope:** the equation predicts parent N₂O₅ dissociation under an isothermal first-order approximation, not complete conversion to final products or selectivity.
 3. **Energy scope:** the constant-`Cp` sensible-heat calculation is illustrative. It omits vessel mass, heat losses, heater efficiency, reaction enthalpy, phase behavior, and startup/holding details.
 4. **Optimization scope:** the 90% target, 600 s time, initial temperature, and heat-capacity scenario are chosen for demonstration. The result depends on them.
-5. **Safety scope:** no safety analysis is conducted. The output must not be interpreted as instructions or recommendations for handling or processing N₂O₅.
+5. **Parameter uncertainty:** the selected source record does not provide parameter standard errors in the record used here. The added ±10%/±1% kinetic perturbations are illustrative stress tests, not formal uncertainty propagation or confidence bounds.
+6. **Safety scope:** no safety analysis is conducted. The output must not be interpreted as instructions or recommendations for handling or processing N₂O₅.
 
 ## 7. Conclusion
 
 Using the NIST-listed Arrhenius parameters and a first-order batch model, a short Python program can compare predicted dissociation and an idealized heating estimate across temperature. For a chosen 90% dissociation target in a 600 s hold, and restricting the search to 338–396 K, the model's minimum-heating feasible condition is approximately 342.41 K. The result illustrates how an explicit target can turn the question from “What is the fastest condition?” into “What is the least-heating condition that meets the target?”
 
-The conclusion is about the method, not a real operating temperature. Better process data and a fuller reactor model would be needed before making any practical recommendation. The repository contains the assumptions, source record, code, generated tables, and figures so that another reader can reproduce and challenge the calculation.
+The conclusion is limited: the model demonstrates a threshold calculation, an analytical check against a numerical grid, and sensitivity to stated scenario choices. It does not establish a real operating temperature or a realistic energy optimum. Because the heat estimate is an assumed constant-heat-capacity proxy, it contributes no independent thermochemical evidence; its numerical value should not be interpreted as the energy needed by an actual feed or reactor. A stronger follow-up would use a validated pressure-dependent kinetic model, documented parameter uncertainty, and measured thermophysical properties before attempting a process-level energy balance. The repository contains tests and a reproducibility workflow so another reader can check the code and outputs.
 
 ## References
 
 1. National Institute of Standards and Technology. *Chemical Kinetics Database*, entry 1951JOH/TAO2948:1, “Thermal decomposition of nitrogen pentoxide at high temperature.” [https://kinetics.nist.gov/kinetics/Detail?id=1951JOH/TAO2948:1](https://kinetics.nist.gov/kinetics/Detail?id=1951JOH/TAO2948:1). Accessed October 26, 2026.
 2. Johnston, H. S., & Tao, Y.-S. (1951). Thermal decomposition of nitrogen pentoxide at high temperature. *Journal of the American Chemical Society, 73*, 2948–2949. [https://doi.org/10.1021/ja01150a518](https://doi.org/10.1021/ja01150a518).
+3. Cantrell, C. A., Shetter, R. E., Calvert, J. G., Tyndall, G. S., & Orlando, J. J. (1993). Measurement of rate coefficients for the unimolecular decomposition of dinitrogen pentoxide. *The Journal of Physical Chemistry, 97*(36), 9141–9148. [https://doi.org/10.1021/j100138a013](https://doi.org/10.1021/j100138a013).
+4. Malko, M. W., & Troe, J. (1982). Analysis of the unimolecular reaction N₂O₅ + M ⇌ NO₂ + NO₃ + M. *International Journal of Chemical Kinetics, 14*(4), 399–416. [https://doi.org/10.1002/kin.550140407](https://doi.org/10.1002/kin.550140407).
 
 ## Reproducibility note
 
