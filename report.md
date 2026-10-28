@@ -81,7 +81,7 @@ $$\begin{aligned}
 
 The performance target of 90% in 10 minutes is a design choice for the exercise, not a target supplied by NIST. The model searches the source temperature interval in 0.01 K increments and selects the lowest temperature that reaches the target. Under the assumed energy equation, `Q` rises monotonically with temperature. Therefore, the minimum-energy feasible temperature is also the lowest temperature satisfying the conversion constraint. If no temperature in the allowed interval meets a chosen target and time, the code reports it as infeasible rather than extrapolating.
 
-The simulation is implemented in `src/model.py` using only Python's standard library. It writes a temperature sweep, sensitivity tables, a selected-scenario summary, two analytical/sensitivity CSVs, and three SVG figures. The sweep covers 338–396 K in 0.1 K steps. Scenario analyses vary the conversion target (80%, 90%, and 95%), reaction time (5, 10, and 20 minutes), and assumed heat capacity (20, 30, and 40 J mol⁻¹ K⁻¹). Additional deterministic stress tests perturb the published pre-exponential factor by ±10% or the activation energy by ±1%; those perturbations are sensitivity scenarios, not estimates of parameter uncertainty.
+The simulation is implemented in `src/model.py` using only Python's standard library. It writes a temperature sweep, sensitivity tables, a selected-scenario summary, an analytical-threshold benchmark, a kinetic-parameter stress test, and three SVG figures. The repository also includes unit/regression tests and a GitHub Actions workflow. The sweep covers 338–396 K in 0.1 K steps. Scenario analyses vary the conversion target (80%, 90%, and 95%), reaction time (5, 10, and 20 minutes), and assumed heat capacity (20, 30, and 40 J mol⁻¹ K⁻¹). Additional deterministic stress tests perturb the published pre-exponential factor by ±10% or the activation energy by ±1%; those perturbations are sensitivity scenarios, not estimates of parameter uncertainty.
 
 ### Analytical threshold and numerical verification
 
@@ -131,23 +131,27 @@ The selected NIST record does not report standard errors or a covariance matrix 
 
 ## 5. Discussion
 
-This example demonstrates a practical modeling sequence: obtain a kinetic expression from a traceable source, calculate temperature-dependent rate constants, convert rates into a time-specific performance measure, define an energy measure, and then optimize under a stated target and range. The calculation also shows why “higher temperature is faster” does not by itself determine a good operating condition. A useful choice depends on what performance is needed and what costs or constraints matter.
+This example demonstrates a compact modeling workflow: obtain a traceable kinetic expression, calculate rate constants, predict a time-specific dissociation fraction, and compare the numerical threshold with a closed-form solution. The central result should be understood as a threshold calculation rather than a demanding optimization problem. The calculation also shows why “higher temperature is faster” does not by itself determine a good operating condition. A useful choice depends on what performance is needed and what costs or constraints matter.
 
-The constrained formulation avoids mixing dimensionless conversion with energy using an unscaled objective. It makes the decision rule understandable: reach at least 90% modeled dissociation within 10 minutes, while minimizing the simplified heating demand. A more complete engineering analysis could include energy price, equipment limits, heat transfer, reaction enthalpy, product value, environmental impact, or safety constraints. Those factors should be introduced with data and consistent units rather than guessed coefficients.
+The constraint-based framing avoids mixing dimensionless conversion and energy with an arbitrary weighting coefficient. However, because the assumed heat proxy is linear and increasing in temperature, it provides no independent thermochemical evidence: minimizing it is equivalent to selecting the lowest temperature that meets the kinetic target. A real process analysis would need defined feed composition, measured heat capacities, heat-transfer data, reaction enthalpy, equipment constraints, and a safety review.
 
 The numerical result is not a real reactor recommendation. The kinetic expression belongs to a specific gas-phase reaction step and source condition. The energy scenario uses a hypothetical heat capacity and amount; it does not model actual material properties or composition. In addition, a first-order parent-disappearance model cannot predict the full downstream reaction network, product concentrations, selectivity, or hazards. The model assumes a uniform temperature that instantaneously reaches its set point and then remains constant. A real process could require a transient energy balance and a much more detailed kinetic model.
 
-The result is also conditional on the chosen performance target and holding time. Raising the target requires a higher temperature in the short fixed interval. Allowing more time can meet the same target at a lower temperature, subject to the source's validity range. This is a meaningful engineering trade-off, but the present model does not monetize time or energy. A future extension could compare operating cost under a justified electricity tariff, include realistic feed composition and heat capacities, and examine parameter uncertainty using additional published measurements.
+The result is also conditional on the chosen target and holding time. Raising the target increases the threshold temperature; allowing more time lowers it until the lower edge of the source range becomes limiting. The parameter stress test shows that the threshold is more sensitive to the illustrative ±1% activation-energy perturbation than to a ±10% pre-exponential-factor perturbation. Because these perturbations are not data-derived uncertainties, they should not be interpreted as error bars.
 
 ## 6. Limitations
 
 1. **Kinetic scope:** one source-reported first-order expression is used within its listed range and bath-gas condition. No independent regression of raw experimental data is performed.
-2. **Pressure and mechanism:** pressure-dependent fall-off and the wider reversible reaction network are not modeled. Other NIST records are discussed for context but are not combined with the selected record because their conditions and rate-expression forms differ.
-2. **Model scope:** the equation predicts parent N₂O₅ dissociation under an isothermal first-order approximation, not complete conversion to final products or selectivity.
-3. **Energy scope:** the constant-`Cp` sensible-heat calculation is illustrative. It omits vessel mass, heat losses, heater efficiency, reaction enthalpy, phase behavior, and startup/holding details.
-4. **Optimization scope:** the 90% target, 600 s time, initial temperature, and heat-capacity scenario are chosen for demonstration. The result depends on them.
-5. **Parameter uncertainty:** the selected source record does not provide parameter standard errors in the record used here. The added ±10%/±1% kinetic perturbations are illustrative stress tests, not formal uncertainty propagation or confidence bounds.
-6. **Safety scope:** no safety analysis is conducted. The output must not be interpreted as instructions or recommendations for handling or processing N₂O₅.
+2. **Pressure and mechanism:** pressure-dependent fall-off, reverse association, and the wider reaction network are not modeled. Other records are discussed for context but are not combined with the selected expression.
+3. **Model scope:** the equation predicts parent N₂O₅ dissociation under an isothermal first-order approximation, not final-product yield or selectivity.
+4. **Energy scope:** the constant-`Cp` sensible-heat calculation is an illustrative proxy. It omits vessel mass, heat losses, heater efficiency, reaction enthalpy, phase behavior, and startup/holding details.
+5. **Scenario choices:** the 90% target, 600 s time, initial temperature, mixture amount, and heat capacity are chosen for demonstration, not supplied by the kinetic study.
+6. **Parameter uncertainty:** the selected source record does not report parameter standard errors in the record used here. The ±10%/±1% perturbations are deterministic stress tests, not formal uncertainty propagation or confidence bounds.
+7. **Safety scope:** no safety analysis is conducted. The output must not be interpreted as instructions or recommendations for handling or processing N₂O₅.
+
+## Author contributions
+
+Chinemerem David Kalu and Demilade Taiwo are listed as co-authors. A role-by-role division of conceptualization, coding, formal analysis, literature review, and writing should be stated by the authors based on their actual contributions; no individual roles are inferred from repository commit history.
 
 ## 7. Conclusion
 
