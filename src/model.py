@@ -118,7 +118,7 @@ def main():
         ["selected_conversion", f"{conversion(chosen,TIME_S):.10f}" if chosen is not None else "", "fraction"],
         ["selected_rate_constant", f"{rate(chosen):.10f}" if chosen is not None else "", "s^-1"],
         ["selected_sensible_heat", f"{heat(chosen):.6f}" if chosen is not None else "", "kJ per mol assumed mixture; idealized"],
-        ["grid_step", "0.1", "K for temperature sweep"], ["optimization_step", "0.01", "K for minimum-temperature search"], ["status", status, ""]]
+        ["sweep_step", "0.1", "K"], ["optimization_step", "0.01", "K for minimum-temperature search"], ["status", status, ""]]
     csvout("selected_scenario.csv", ["parameter", "value", "unit_or_note"], selected_rows)
     sensitivity = []
     for target, seconds in [(0.80,600),(0.90,600),(0.95,600),(0.90,300),(0.90,600),(0.90,1200)]:
