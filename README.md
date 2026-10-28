@@ -2,6 +2,8 @@
 
 **A reproducible student computational study**
 
+**Authors:** Chinemerem David Kalu and Demilade Taiwo
+
 This project uses a published first-order kinetic expression for the gas-phase dissociation of dinitrogen pentoxide (N₂O₅) to explore a practical question: how can temperature be chosen to meet a reaction-performance target while limiting idealized heating demand?
 
 It is a transparent modeling exercise. It does **not** report new laboratory measurements, a real reactor design, or a new chemical discovery.
