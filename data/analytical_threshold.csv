@@ -1,0 +1,2 @@
+target_conversion,reaction_time_s,required_rate_constant_s-1,continuous_threshold_K,grid_selected_temperature_K,grid_minus_analytic_K,conversion_at_grid
+0.90,600,0.00383764182166,342.4042641927,342.41,0.0057358073,0.9001396281
