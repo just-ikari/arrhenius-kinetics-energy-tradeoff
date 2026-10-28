@@ -20,15 +20,11 @@ The project asks:
 
 The source rate law is first order in N₂O₅ for the listed conditions, so the fraction dissociated after time `t` is modeled as:
 
-$$X(T,t)=1-e^{-k(T)t}$$
-
-with the Arrhenius rate constant:
-
-$$k(T)=A\exp\left(-\frac{E_a}{RT}\right).$$
-
-The heating scenario uses:
-
-$$Q=nC_p(T-T_0).$$
+```
+X(T,t) = 1 - exp(-k(T)t)
+k(T) = A exp(-Ea/(RT))
+Q = n Cp (T - T0)
+```
 
 Rather than combine dimensionless conversion with energy using an arbitrary penalty coefficient, the model minimizes `Q` subject to `X ≥ 0.90`, a fixed 600 s reaction time, and the source's 338–396 K validity range. Since this simplified `Q` increases with temperature, the solution is the lowest allowed temperature that satisfies the conversion target.
 
@@ -52,7 +48,13 @@ It writes:
 - `data/sensitivity_scenarios.csv` — effects of changing target conversion and reaction time.
 - `data/heat_capacity_sensitivity.csv` — effect of assumed heat capacity on heat input.
 - `data/selected_scenario.csv` — selected condition and key assumptions.
-- `figures/*.svg` — reproducible plots.
+- `figures/conversion_vs_temperature.svg` — modeled conversion against temperature.
+- `figures/heating_energy_vs_temperature.svg` — idealized sensible heat against temperature.
+- `figures/rate_constant_vs_temperature.svg` — Arrhenius rate constant against temperature.
+
+### Implementation note
+
+The `src/model.py` file was added as a **reconstruction** from the documented equations, source parameters, assumptions, and existing output tables because the previous repository version did not contain the model script. It is not claimed to be the original historical implementation. The script regenerates the CSV tables and SVG figures from those stated assumptions; review and validate it before relying on the results.
 
 ## Repository map
 
