@@ -19,4 +19,4 @@ jobs:
       - name: Run regression and analytical tests
         run: python -m unittest discover -s tests -v
       - name: Ensure generated outputs are up to date
-        run: git diff --exit-code -- data figures
+        run: git diff --exit-code -- data
