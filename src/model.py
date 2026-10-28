@@ -44,6 +44,21 @@ def optimize(target, seconds):
     return None, "infeasible_within_source_range"
 
 
+def analytic_threshold(target, seconds, a=A, ea=EA):
+    """Continuous temperature threshold from X(T,t) >= target.
+
+    Returns the unconstrained analytical threshold in K, or None when the
+    logarithm is undefined. The caller checks whether it falls in the source
+    temperature interval.
+    """
+    if not 0.0 < target < 1.0 or seconds <= 0 or a <= 0 or ea <= 0:
+        return None
+    k_required = -math.log1p(-target) / seconds
+    if a <= k_required:
+        return None
+    return ea / (R * math.log(a / k_required))
+
+
 def csvout(name, headers, rows):
     with (DATA / name).open("w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
@@ -131,6 +146,42 @@ def main():
     csvout("sensitivity_scenarios.csv", ["target_conversion", "reaction_time_s", "minimum_temperature_K", "achieved_conversion", "sensible_heat_kJ_per_mol_scenario", "status"], sensitivity)
     csvout("heat_capacity_sensitivity.csv", ["assumed_Cp_J_mol-1_K-1", "selected_temperature_K", "sensible_heat_kJ_per_mol_scenario"],
            [[f"{cp:.1f}", f"{chosen:.2f}", f"{N_MIXTURE*cp*(chosen-T0)/1000:.6f}"] for cp in (20.0,30.0,40.0)] if chosen is not None else [])
+
+    # Independent analytical benchmark for the threshold implied by the
+    # first-order model. The grid result should be at/above this threshold and
+    # no more than one grid step above it when the threshold is in range.
+    threshold = analytic_threshold(TARGET, TIME_S)
+    k_required = -math.log1p(-TARGET) / TIME_S
+    csvout("analytical_threshold.csv",
+           ["target_conversion", "reaction_time_s", "required_rate_constant_s-1",
+            "continuous_threshold_K", "grid_selected_temperature_K",
+            "grid_minus_analytic_K", "conversion_at_grid"],
+           [[f"{TARGET:.2f}", f"{TIME_S:.0f}", f"{k_required:.12g}",
+             f"{threshold:.10f}" if threshold is not None else "",
+             f"{chosen:.2f}" if chosen is not None else "",
+             f"{chosen-threshold:.10f}" if chosen is not None and threshold is not None else "",
+             f"{conversion(chosen,TIME_S):.10f}" if chosen is not None else ""]])
+
+    # Parameter stress tests, not statistical uncertainty intervals. The
+    # selected NIST entry does not provide parameter standard errors.
+    baseline = threshold
+    stress = [
+        ("baseline", 1.00, 1.00, "reference parameterization"),
+        ("A_minus_10pct", 0.90, 1.00, "illustrative perturbation; not a confidence bound"),
+        ("A_plus_10pct", 1.10, 1.00, "illustrative perturbation; not a confidence bound"),
+        ("Ea_minus_1pct", 1.00, 0.99, "illustrative perturbation; not a confidence bound"),
+        ("Ea_plus_1pct", 1.00, 1.01, "illustrative perturbation; not a confidence bound"),
+    ]
+    stress_rows = []
+    for name, a_factor, ea_factor, interpretation in stress:
+        t_star = analytic_threshold(TARGET, TIME_S, A*a_factor, EA*ea_factor)
+        stress_rows.append([name, f"{a_factor:.2f}", f"{ea_factor:.2f}",
+                            f"{t_star:.10f}" if t_star is not None else "",
+                            f"{t_star-baseline:.10f}" if t_star is not None and baseline is not None else "",
+                            interpretation])
+    csvout("kinetic_parameter_stress_test.csv",
+           ["scenario", "A_multiplier", "Ea_multiplier", "continuous_threshold_K",
+            "delta_from_baseline_K", "interpretation"], stress_rows)
     chart("conversion_vs_temperature.svg", "Predicted N₂O₅ dissociation vs temperature", "Predicted dissociation fraction",
           [conversion(t,TIME_S) for t in temps], 0.70, 1.015, [0.70,0.75,0.80,0.85,0.90,0.95,1.00], lambda v:f"{v:.0%}", chosen, TARGET)
     chart("heating_energy_vs_temperature.svg", "Idealized sensible heat vs temperature", "Heat (kJ/mol scenario mixture)",
